@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "region": "VN",
+  "host": "https://shopee.vn",
+  "shop": {
+    "username": "kiliggifts",
+    "shop_id": 1417996021
+  },
+  "notes": {
+    "anti_bot": "API list/detail thường trả error 90309999 nếu gọi bằng curl thuần. Trình duyệt thật (Chrome đã login/warm) tự gửi cookie + header sec-fetch + chữ ký JS.",
+    "price_encoding": "price trong JSON buyer API = VND * 100000 (vd 9900000 = 99000 dong). Chia 100000 để ra priceMinor.",
+    "image_url": "https://down-vn.img.susercontent.com/file/{image_hash}",
+    "product_url": "https://shopee.vn/product/{shop_id}/{item_id}",
+    "required_headers": {
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Accept": "application/json",
+      "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Referer": "https://shopee.vn/{shop_username} hoặc https://shopee.vn/product/{shop_id}/{item_id}",
+      "Origin": "https://shopee.vn",
+      "x-api-source": "pc",
+      "x-shopee-language": "vi",
+      "x-requested-with": "XMLHttpRequest",
+      "sec-ch-ua": "\"Chromium\";v=\"120\", \"Google Chrome\";v=\"120\", \"Not_A Brand\";v=\"99\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "Cookie": "SPC_EC=...; SPC_SI=...; SPC_F=...; (cookie người mua từ shopee.vn)"
+    },
+    "warm_session": [
+      "GET https://shopee.vn/",
+      "GET https://shopee.vn/{shop_username}"
+    ]
+  },
+  "endpoints": [
+    {
+      "id": "shop_detail",
+      "purpose": "Thông tin shop (tên, mô tả, số SP — không có list SP)",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/shop/get_shop_detail?username={shop_username}",
+      "curl_ok": true,
+      "browser_required": false,
+      "fields": ["data.shopid", "data.name", "data.item_count", "data.description", "data.follower_count", "data.cover"]
+    },
+    {
+      "id": "shop_base",
+      "purpose": "Thông tin shop cơ bản (legacy)",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/shop/get_shop_base?username={shop_username}",
+      "curl_ok": "partial",
+      "browser_required": true,
+      "fields": ["data.shopid", "data.name", "data.item_count"]
+    },
+    {
+      "id": "shop_base_v2",
+      "purpose": "Thông tin shop v2 (browser gọi POST khi vào trang shop)",
+      "method": "POST",
+      "url": "https://shopee.vn/api/v4/shop/get_shop_base_v2",
+      "body": { "username": "{shop_username}" },
+      "curl_ok": "partial",
+      "browser_required": true,
+      "fields": ["data"]
+    },
+    {
+      "id": "shop_categories",
+      "purpose": "Danh mục trong shop",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/shop/get_categories?shopid={shop_id}&include_level=2",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": ["data.shop_categories[].catid", "data.shop_categories[].display_name"]
+    },
+    {
+      "id": "shop_search_items",
+      "purpose": "★ Danh sách SP trong shop (phân trang) — item_basic: tên, giá, tồn, ảnh",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/shop/search_items?filter_sold_out=1&limit={limit}&offset={offset}&order=desc&shopid={shop_id}&sort_by=pop&use_case=1",
+      "curl_ok": false,
+      "browser_required": true,
+      "pagination": { "offset": "offset += limit", "stop_when": "nomore=true hoặc items rỗng" },
+      "fields": [
+        "items[].item_basic.itemid",
+        "items[].item_basic.name",
+        "items[].item_basic.price",
+        "items[].item_basic.stock",
+        "items[].item_basic.image",
+        "items[].item_basic.sold",
+        "nomore"
+      ]
+    },
+    {
+      "id": "shop_rcmd_items",
+      "purpose": "SP gợi ý trên tab shop (thay thế search_items)",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/shop/rcmd_items?bundle=shop_page_product_tab_main&limit={limit}&offset={offset}&shopid={shop_id}&sort_type=1",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": ["items[].item_basic"]
+    },
+    {
+      "id": "recommend_shop_tab",
+      "purpose": "Recommend bundle tab sản phẩm shop",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/recommend/recommend?bundle=shop_page_product_tab_main&limit={limit}&offset={offset}&shopid={shop_id}",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": ["data/sections/items"]
+    },
+    {
+      "id": "search_items_in_shop",
+      "purpose": "Tìm SP trong shop (scenario PAGE_IN_SHOP)",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/search/search_items?by=relevancy&limit={limit}&match_id={shop_id}&newest={newest}&order=desc&page_type=shop&scenario=PAGE_IN_SHOP&version=2",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": ["items[].item_basic"]
+    },
+    {
+      "id": "product_detail_pc",
+      "purpose": "★ Chi tiết SP đầy đủ: mô tả, gallery, biến thể (models), giá từng model",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/pdp/get_pc?item_id={item_id}&shop_id={shop_id}&tz_offset_minutes=420",
+      "referer": "https://shopee.vn/product/{shop_id}/{item_id}",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": [
+        "data.item.item_id",
+        "data.item.title",
+        "data.item.description",
+        "data.item.price",
+        "data.item.stock",
+        "data.item.images[]",
+        "data.item.tier_variations[]",
+        "data.item.models[].name",
+        "data.item.models[].price",
+        "data.item.models[].stock",
+        "data.item.models[].extinfo.tier_index"
+      ]
+    },
+    {
+      "id": "product_detail_item",
+      "purpose": "Chi tiết SP (mobile/rweb endpoint)",
+      "method": "GET",
+      "url": "https://shopee.vn/api/v4/item/get?itemid={item_id}&shopid={shop_id}",
+      "curl_ok": false,
+      "browser_required": true,
+      "fields": ["data.name", "data.price", "data.stock", "data.tier_variations", "data.models"]
+    }
+  ],
+  "import_flow_recommended": [
+    {
+      "step": 1,
+      "endpoint": "shop_detail",
+      "goal": "Xác nhận shop_id và item_count"
+    },
+    {
+      "step": 2,
+      "endpoint": "shop_search_items",
+      "goal": "Lấy toàn bộ item_id (paginate offset 0,30,60…)"
+    },
+    {
+      "step": 3,
+      "endpoint": "product_detail_pc",
+      "goal": "Với mỗi item_id: lấy tên, mô tả, giá, tồn, ảnh, biến thể"
+    }
+  ],
+  "capture_log": {
+    "captured_at": "2026-08-31T14:06:03.989Z",
+    "browser_blocked": true,
+    "blocked_reason": "shopee.vn/verify/traffic/error — cần Chrome profile đã login + không bị bot detect",
+    "raw_capture_file": "buyer-api-catalog.json"
+  }
+}

@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-init-schema.yaml
+  - include:
+      file: db/changelog/changes/002-site-theme.yaml
+  - include:
+      file: db/changelog/changes/003-page-theme.yaml
+  - include:
+      file: db/changelog/changes/004-home-section.yaml
+  - include:
+      file: db/changelog/changes/005-products.yaml
+  - include:
+      file: db/changelog/changes/006-shopee-connections.yaml
+  - include:
+      file: db/changelog/changes/007-tiktok-connections.yaml

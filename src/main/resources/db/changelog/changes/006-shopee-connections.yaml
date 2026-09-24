@@ -1,0 +1,60 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-shopee-connections
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: shopee_connections
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: site_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: shop_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: shop_name
+                  type: varchar(255)
+              - column:
+                  name: access_token
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: refresh_token
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: access_token_expires_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: shopee_connections
+            baseColumnNames: site_id
+            referencedTableName: sites
+            referencedColumnNames: id
+            constraintName: fk_shopee_connections_site
+            onDelete: CASCADE

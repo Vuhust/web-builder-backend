@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-page-theme
+      author: sitebuilder
+      changes:
+        - addColumn:
+            tableName: pages
+            columns:
+              - column:
+                  name: theme_primary
+                  type: varchar(32)
+              - column:
+                  name: theme_accent
+                  type: varchar(32)
+              - column:
+                  name: theme_font
+                  type: varchar(64)

@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-site-theme
+      author: sitebuilder
+      changes:
+        - addColumn:
+            tableName: sites
+            columns:
+              - column:
+                  name: theme_primary
+                  type: varchar(32)
+                  defaultValue: "#ec4899"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: theme_accent
+                  type: varchar(32)
+                  defaultValue: "#2563eb"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: theme_font
+                  type: varchar(64)
+                  defaultValue: "inter"
+                  constraints:
+                    nullable: false

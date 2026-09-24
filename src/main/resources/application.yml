@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: site-builder-backend
+
+  datasource:
+    # File-backed H2 (persists across restarts). Swap to Postgres for production.
+    url: jdbc:h2:file:./data/sitebuilder;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+app:
+  public-base-url: http://localhost:8080
+  upload-dir: uploads
+  cors:
+    allowed-origins: http://localhost:3000
+  shopee:
+    partner-id: ${SHOPEE_PARTNER_ID:0}
+    partner-key: ${SHOPEE_PARTNER_KEY:}
+    redirect-uri: ${SHOPEE_REDIRECT_URI:http://localhost:3000/admin/sites/kilig-charm/shopee/callback}
+    api-host: ${SHOPEE_API_HOST:https://partner.shopeemobile.com}
+    auth-host: ${SHOPEE_AUTH_HOST:https://partner.shopeemobile.com}
+    seller-cookies: ${SHOPEE_SELLER_COOKIES:}
+    buyer-cookies: ${SHOPEE_BUYER_COOKIES:}
+    shop-username: ${SHOPEE_SHOP_USERNAME:kiliggifts}
+  tiktok:
+    app-key: ${TIKTOK_APP_KEY:}
+    app-secret: ${TIKTOK_APP_SECRET:}
+    service-id: ${TIKTOK_SERVICE_ID:}
+    redirect-uri: ${TIKTOK_REDIRECT_URI:http://localhost:3000/admin/sites/kilig-charm/tiktok/callback}
+    api-host: ${TIKTOK_API_HOST:https://open-api.tiktokglobalshop.com}
+    auth-host: ${TIKTOK_AUTH_HOST:https://services.tiktokshop.com}
+    token-host: ${TIKTOK_TOKEN_HOST:https://auth.tiktok-shops.com}
+  auth:
+    jwt-secret: site-builder-dev-secret-change-me-32bytes!!
+    jwt-ttl-seconds: 86400
+    # Local SSO simulator (first login = register CUSTOMER)
+    dev-login-enabled: true
+    # Set to enable Google Identity button on FE
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    liquibase: INFO

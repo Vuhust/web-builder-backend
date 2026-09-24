@@ -1,0 +1,94 @@
+{
+  "captured_at": "2026-08-31T14:06:03.989Z",
+  "cdp": "http://127.0.0.1:9222",
+  "shop_username": "kiliggifts",
+  "shop_id": 1417996021,
+  "browser_blocked": true,
+  "final_url": "https://shopee.vn/verify/traffic/error?home_url=https%3A%2F%2Fshopee.vn&is_logged_in=false&next=https%3A%2F%2Fshopee.vn%2Fkiliggifts%23product_list&tracking_id=2759876e44b-9952-4deb-9558-cbd6395add20&type=4",
+  "first_item_id": null,
+  "endpoints": [
+    {
+      "kind": "other_api",
+      "method": "POST",
+      "url_template": "https://shopee.vn/api/v4/shop/get_shop_base_v2",
+      "example_url": "https://shopee.vn/api/v4/shop/get_shop_base_v2",
+      "status": 200,
+      "summary": {
+        "ok": true
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "GET",
+      "url_template": "https://shopee.vn/api/v4/account/subaccount",
+      "example_url": "https://shopee.vn/api/v4/account/subaccount",
+      "status": 200,
+      "summary": {
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "POST",
+      "url_template": "https://endpoint.mms.shopee.vn/api/v1/configs",
+      "example_url": "https://endpoint.mms.shopee.vn/api/v1/configs",
+      "status": 200,
+      "summary": {
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "GET",
+      "url_template": "https://shopee.vn/api/v4/account/basic/get_payment_info",
+      "example_url": "https://shopee.vn/api/v4/account/basic/get_payment_info",
+      "status": 200,
+      "summary": {
+        "error": 19,
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "POST",
+      "url_template": "https://shopee.vn/api/v4/shop/get_shop_tab",
+      "example_url": "https://shopee.vn/api/v4/shop/get_shop_tab",
+      "status": 200,
+      "summary": {
+        "error": 90309999,
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "POST",
+      "url_template": "https://shopee.vn/api/v4/web/subcart",
+      "example_url": "https://shopee.vn/api/v4/web/subcart",
+      "status": 200,
+      "summary": {
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "GET",
+      "url_template": "https://shopee.vn/api/v2/voucher_wallet/get_user_voucher_by_time",
+      "example_url": "https://shopee.vn/api/v2/voucher_wallet/get_user_voucher_by_time?after_collection_time=1786975553",
+      "status": 200,
+      "summary": {
+        "error": 19,
+        "ok": false
+      }
+    },
+    {
+      "kind": "other_api",
+      "method": "GET",
+      "url_template": "https://shopee.vn/api/v4/shop/is_show",
+      "example_url": "https://shopee.vn/api/v4/shop/is_show?shopid=1417996021&show_type=3",
+      "status": 200,
+      "summary": {
+        "ok": true
+      }
+    }
+  ]
+}

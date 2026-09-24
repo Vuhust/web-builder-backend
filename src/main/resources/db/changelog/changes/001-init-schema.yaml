@@ -1,0 +1,398 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-users
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: sso_subject
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: avatar_url
+                  type: varchar(512)
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_login_at
+                  type: timestamp with time zone
+
+  - changeSet:
+      id: 001-site-templates
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: site_templates
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: clob
+              - column:
+                  name: preview_url
+                  type: varchar(512)
+              - column:
+                  name: thumbnail_url
+                  type: varchar(512)
+              - column:
+                  name: is_free
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_published
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: snapshot_pages
+                  type: clob
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: published_at
+                  type: timestamp with time zone
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: site_templates
+            baseColumnNames: created_by
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_site_templates_created_by
+
+  - changeSet:
+      id: 001-sites
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: sites
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: owner_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: template_id
+                  type: uuid
+              - column:
+                  name: slug
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: sites
+            baseColumnNames: owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_sites_owner
+        - addForeignKeyConstraint:
+            baseTableName: sites
+            baseColumnNames: template_id
+            referencedTableName: site_templates
+            referencedColumnNames: id
+            constraintName: fk_sites_template
+            onDelete: SET NULL
+        - createIndex:
+            tableName: sites
+            indexName: idx_sites_owner
+            columns:
+              - column:
+                  name: owner_id
+
+  - changeSet:
+      id: 001-pages
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: pages
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: site_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: slug
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: menu_label
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: show_in_nav
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sort_order
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: parent_id
+                  type: uuid
+              - column:
+                  name: is_section
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_home
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: data
+                  type: clob
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: pages
+            baseColumnNames: site_id
+            referencedTableName: sites
+            referencedColumnNames: id
+            constraintName: fk_pages_site
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: pages
+            baseColumnNames: parent_id
+            referencedTableName: pages
+            referencedColumnNames: id
+            constraintName: fk_pages_parent
+            onDelete: SET NULL
+        - addUniqueConstraint:
+            tableName: pages
+            columnNames: site_id, slug
+            constraintName: uq_pages_site_slug
+        - createIndex:
+            tableName: pages
+            indexName: idx_pages_site_sort
+            columns:
+              - column:
+                  name: site_id
+              - column:
+                  name: sort_order
+        - createIndex:
+            tableName: pages
+            indexName: idx_pages_site_parent
+            columns:
+              - column:
+                  name: site_id
+              - column:
+                  name: parent_id
+
+  - changeSet:
+      id: 001-media-files
+      author: sitebuilder
+      changes:
+        - createTable:
+            tableName: media_files
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: owner_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: site_id
+                  type: uuid
+              - column:
+                  name: s3_bucket
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: s3_key
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: url
+                  type: varchar(1024)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: filename
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: mime_type
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: size_bytes
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: kind
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: media_files
+            baseColumnNames: owner_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_media_owner
+        - addForeignKeyConstraint:
+            baseTableName: media_files
+            baseColumnNames: site_id
+            referencedTableName: sites
+            referencedColumnNames: id
+            constraintName: fk_media_site
+            onDelete: SET NULL
+        - createIndex:
+            tableName: media_files
+            indexName: idx_media_owner
+            columns:
+              - column:
+                  name: owner_id
+        - createIndex:
+            tableName: media_files
+            indexName: idx_media_site
+            columns:
+              - column:
+                  name: site_id

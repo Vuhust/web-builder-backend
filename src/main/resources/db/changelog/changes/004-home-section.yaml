@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-home-section
+      author: sitebuilder
+      changes:
+        - addColumn:
+            tableName: pages
+            columns:
+              - column:
+                  name: is_home_section
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
